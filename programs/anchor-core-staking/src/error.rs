@@ -14,6 +14,12 @@ pub enum ErrorCode {
     InvalidTimestamp,
     #[msg("Freeze period not elapsed")]
     FreezePeriodNotElapsed,
-    #[msg("Invalid rewards bps")]
+    #[msg("Invalid rewards basis points or reward calculation")]
     InvalidRewardsBps,
+    #[msg("Invalid reward tracking attributes")]
+    InvalidRewardTracking,
+    #[msg("Invalid collection staking counter")]
+    InvalidStakingCount,
+    #[msg("There are no unclaimed rewards")]
+    NoRewardsToClaim,
 }
