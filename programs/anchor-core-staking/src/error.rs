@@ -14,12 +14,22 @@ pub enum ErrorCode {
     InvalidTimestamp,
     #[msg("Freeze period not elapsed")]
     FreezePeriodNotElapsed,
-    #[msg("Invalid rewards basis points or reward calculation")]
+    #[msg("Invalid rewards bps")]
     InvalidRewardsBps,
-    #[msg("Invalid reward tracking attributes")]
+    #[msg("Invalid staking reward tracking")]
     InvalidRewardTracking,
-    #[msg("Invalid collection staking counter")]
-    InvalidStakingCount,
-    #[msg("There are no unclaimed rewards")]
+    #[msg("No newly accrued rewards are available to claim")]
     NoRewardsToClaim,
+    #[msg("Invalid collection staking count")]
+    InvalidStakingCount,
+    #[msg("Collection staking statistics have already been migrated")]
+    CollectionStatsAlreadyInitialized,
+    #[msg("The collection transfer Oracle is invalid or uninitialized")]
+    InvalidOracle,
+    #[msg("The Oracle already has the correct transfer validation state")]
+    OracleAlreadyUpToDate,
+    #[msg("Transfers are only permitted between 09:00 and 17:00 UTC")]
+    TransferOutsideWindow,
+    #[msg("Oracle vault funding amount must be greater than zero")]
+    InvalidOracleFunding,
 }

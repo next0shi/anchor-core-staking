@@ -44,4 +44,32 @@ pub mod anchor_core_staking {
     pub fn burn_staked_nft(ctx: Context<BurnStakedNft>) -> Result<()> {
         burn_staked_nft::handler(ctx)
     }
+
+    /// One-time migration for collections created before total_staked existed.
+    pub fn migrate_collection_stats(
+        ctx: Context<MigrateCollectionStats>,
+        initial_total_staked: u64,
+    ) -> Result<()> {
+        migrate_collection_stats::handler(ctx, initial_total_staked)
+    }
+
+    /// Initializes the collection-scoped Oracle and installs its Transfer-only adapter.
+    pub fn initialize_transfer_oracle(ctx: Context<InitializeTransferOracle>) -> Result<()> {
+        transfer_oracle::initialize_handler(ctx)
+    }
+
+    /// Permissionlessly synchronize the Oracle around the 09:00/17:00 UTC boundaries.
+    pub fn crank_transfer_oracle(ctx: Context<CrankTransferOracle>) -> Result<()> {
+        transfer_oracle::crank_handler(ctx)
+    }
+
+    /// Refill the Oracle's SOL reward vault.
+    pub fn fund_oracle_vault(ctx: Context<FundOracleVault>, amount: u64) -> Result<()> {
+        transfer_oracle::fund_handler(ctx, amount)
+    }
+
+    /// Transfer a Core NFT through this program, passing the Oracle as a Core CPI remaining account.
+    pub fn transfer_nft(ctx: Context<TransferNft>) -> Result<()> {
+        transfer_oracle::transfer_handler(ctx)
+    }
 }

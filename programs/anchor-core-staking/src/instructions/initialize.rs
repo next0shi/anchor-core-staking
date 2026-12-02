@@ -18,7 +18,7 @@ pub struct Initialize<'info> {
     pub config: Account<'info, Config>,
     #[account(has_one = update_authority @ ErrorCode::InvalidUpdateAuthority)]
     pub collection: Account<'info, BaseCollectionV1>,
-    /// CHECK: This account is not initialized and is being used for signing purposes only, we verify that derives from the correct seeds
+    /// CHECK: PDA used as the collection update authority signer.
     #[account(
         seeds = [b"update_authority", collection.key().as_ref()],
         bump,
@@ -36,6 +36,7 @@ pub struct Initialize<'info> {
     pub system_program: Program<'info, System>,
     pub token_program: Interface<'info, TokenInterface>,
 }
+
 pub fn handler(ctx: Context<Initialize>, rewards_bps: u16, freeze_period: u16) -> Result<()> {
     ctx.accounts.config.set_inner(Config {
         rewards_bps,
@@ -43,6 +44,5 @@ pub fn handler(ctx: Context<Initialize>, rewards_bps: u16, freeze_period: u16) -
         rewards_bump: ctx.bumps.rewards_mint,
         bump: ctx.bumps.config,
     });
-
     Ok(())
 }
